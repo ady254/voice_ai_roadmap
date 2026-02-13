@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice AI Mastery Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0d1117;
+    --card: #111820;
+    --border: #1e2d3d;
+    --accent: #00ffc2;
+    --accent2: #00aaff;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --text: #c9d1d9;
+    --muted: #4a5568;
+    --white: #f0f6ff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* grid bg */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,194,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,194,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; position: relative; z-index: 1; }
+
+  /* HEADER */
+  header { text-align: center; padding: 60px 0 50px; }
+  .badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 14px;
+    border-radius: 2px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    background: rgba(0,255,194,0.04);
+  }
+  h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(28px, 5vw, 48px);
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 500px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+
+  /* STATS ROW */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+  .stat {
+    text-align: center;
+    padding: 16px 24px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 4px;
+  }
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* PHASE CARD */
+  .phase {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .phase:hover { border-color: rgba(0,255,194,0.3); }
+  .phase.active { border-color: var(--accent); }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    position: relative;
+  }
+
+  .phase-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 24px;
+  }
+
+  .phase-icon {
+    width: 38px; height: 38px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .phase-info { flex: 1; }
+  .phase-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+  .phase-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .phase-duration {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    border: 1px solid;
+  }
+
+  .phase-chevron {
+    font-size: 14px;
+    color: var(--muted);
+    transition: transform 0.3s;
+    margin-left: 8px;
+  }
+  .phase.active .phase-chevron { transform: rotate(180deg); color: var(--accent); }
+
+  .phase-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .phase.active .phase-body { display: block; }
+
+  /* Topics grid */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+  }
+  .topic {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .topic-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .topic-text { color: var(--text); line-height: 1.4; }
+  .topic-sub { color: var(--muted); font-size: 11px; margin-top: 2px; font-family: 'Space Mono', monospace; }
+
+  /* Resources */
+  .resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .resource {
+    background: rgba(0,170,255,0.07);
+    border: 1px solid rgba(0,170,255,0.2);
+    color: var(--accent2);
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* interview chips */
+  .interview-tags {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+  }
+  .itag {
+    background: rgba(255,107,107,0.07);
+    border: 1px solid rgba(255,107,107,0.25);
+    color: var(--accent3);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+  }
+  .itag-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* PROJECT CARD */
+  .project-card {
+    background: linear-gradient(135deg, rgba(0,255,194,0.05), rgba(0,170,255,0.05));
+    border: 1px solid rgba(0,255,194,0.25);
+    border-radius: 6px;
+    padding: 28px;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: 'CAPSTONE';
+    position: absolute;
+    top: 14px; right: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    opacity: 0.6;
+  }
+  .project-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .project-desc {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .arch-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .arch-node {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .arch-arrow { color: var(--muted); font-size: 16px; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .feature {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .feature-icon { margin-bottom: 6px; font-size: 18px; }
+  .feature-name { color: var(--white); font-weight: 500; margin-bottom: 3px; }
+  .feature-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  /* INTERVIEW PREP */
+  .interview-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+    margin-top: 24px;
+  }
+  .q-list { list-style: none; }
+  .q-list li {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    font-size: 14px;
+    color: var(--text);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .q-list li:last-child { border-bottom: none; }
+  .q-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent4);
+    min-width: 26px;
+    margin-top: 2px;
+  }
+
+  /* color variants */
+  .c-green { background: rgba(0,255,194,0.08); }
+  .c-blue  { background: rgba(0,170,255,0.08); }
+  .c-red   { background: rgba(255,107,107,0.08); }
+  .c-yellow{ background: rgba(255,209,102,0.08); }
+  .c-purple{ background: rgba(150,100,255,0.08); }
+  .c-orange{ background: rgba(255,160,60,0.08); }
+
+  .d-green { color: var(--accent); border-color: rgba(0,255,194,0.3); }
+  .d-blue  { color: var(--accent2); border-color: rgba(0,170,255,0.3); }
+  .d-red   { color: var(--accent3); border-color: rgba(255,107,107,0.3); }
+  .d-yellow{ color: var(--accent4); border-color: rgba(255,209,102,0.3); }
+  .d-purple{ color: #c084fc; border-color: rgba(150,100,255,0.3); }
+  .d-orange{ color: #fb923c; border-color: rgba(255,160,60,0.3); }
+
+  .dot-green  { background: var(--accent); }
+  .dot-blue   { background: var(--accent2); }
+  .dot-red    { background: var(--accent3); }
+  .dot-yellow { background: var(--accent4); }
+  .dot-purple { background: #c084fc; }
+  .dot-orange { background: #fb923c; }
+
+  footer {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .phase { animation: fadeUp 0.4s ease both; }
+  .phase:nth-child(1) { animation-delay: 0.05s; }
+  .phase:nth-child(2) { animation-delay: 0.10s; }
+  .phase:nth-child(3) { animation-delay: 0.15s; }
+  .phase:nth-child(4) { animation-delay: 0.20s; }
+  .phase:nth-child(5) { animation-delay: 0.25s; }
+  .phase:nth-child(6) { animation-delay: 0.30s; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="badge">// Learning Roadmap</div>
+    <h1>Build <span>Voice AI</span><br>from Zero to Interview</h1>
+    <p class="subtitle">A structured path to master inbound/outbound call automation using your exact stack.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">6</span>
+      <span class="stat-label">Phases</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">~8wk</span>
+      <span class="stat-label">Timeline</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">1</span>
+      <span class="stat-label">Capstone Project</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">∞</span>
+      <span class="stat-label">Confidence</span>
+    </div>
+  </div>
+
+  <div class="section-title">// Learning Phases — click to expand</div>
+
+  <!-- PHASE 1 -->
+  <div class="phase active" onclick="toggle(this)">
+    <div class="phase-header">
+      <span class="phase-num">01</span>
+      <div class="phase-icon c-green">🔌</div>
+      <div class="phase-info">
+        <div class="phase-title">WebSockets & Async Python</div>
+        <div class="phase-meta">The backbone of real-time voice streaming</div>
+      </div>
+      <span class="phase-duration d-green">Week 1</span>
+      <span class="phase-chevron">▼</span>
+    </div>
+    <div class="phase-body">
+      <div class="topics-grid">
+        <div class="topic"><div class="topic-dot dot-green"></div><div><div class="topic-text">WebSocket protocol basics</div><div class="topic-sub">ws:// handshake, frames, ping/pong</div></div></div>
+        <div class="topic"><div class="topic-dot dot-green"></div><div><div class="topic-text">FastAPI WebSocket endpoint</div><div class="topic-sub">@app.websocket(), accept/receive/send</div></div></div>
+        <div class="topic"><div class="topic-dot dot-green"></div><div><div class="topic-text">asyncio fundamentals</div><div class="topic-sub">async/await, gather, queues</div></div></div>
+        <div class="topic"><div class="topic-dot dot-green"></div><div><div class="topic-text">Audio streaming concepts</div><div class="topic-sub">PCM, mulaw, chunking, sample rates</div></div></div>
+        <div class="topic"><div class="topic-dot dot-green"></div><div><div class="topic-text">Concurrency in FastAPI</div><div class="topic-sub">Background tasks, lifespan events</div></div></div>
+        <div class="topic"><div class="topic-dot dot-green"></div><div><div class="topic-text">ngrok for local tunneling</div><div class="topic-sub">Expose localhost to Twilio webhooks</div></div></div>
+      </div>
+      <div class="itag-label">📌 Interview topics from this phase</div>
+      <div class="interview-tags">
+        <span class="itag">What is WebSocket vs HTTP?</span>
+        <span class="itag">How do you handle backpressure?</span>
+        <span class="itag">async vs threading in Python</span>
+        <span class="itag">What is audio latency?</span>
+      </div>
+      <div class="resources">
+        <span class="resource">FastAPI Docs → WebSockets</span>
+        <span class="resource">Python asyncio docs</span>
+        <span class="resource">MDN WebSocket guide</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase" onclick="toggle(this)">
+    <div class="phase-header">
+      <span class="phase-num">02</span>
+      <div class="phase-icon c-blue">📞</div>
+      <div class="phase-info">
+        <div class="phase-title">Twilio Telephony</div>
+        <div class="phase-meta">Inbound webhooks, outbound REST calls, TwiML, Media Streams</div>
+      </div>
+      <span class="phase-duration d-blue">Week 2</span>
+      <span class="phase-chevron">▼</span>
+    </div>
+    <div class="phase-body">
+      <div class="topics-grid">
+        <div class="topic"><div class="topic-dot dot-blue"></div><div><div class="topic-text">Buy a number & configure webhooks</div><div class="topic-sub">Twilio console, voice URL setup</div></div></div>
+        <div class="topic"><div class="topic-dot dot-blue"></div><div><div class="topic-text">TwiML (Twilio Markup Language)</div><div class="topic-sub">&lt;Say&gt;, &lt;Gather&gt;, &lt;Connect&gt;, &lt;Stream&gt;</div></div></div>
+        <div class="topic"><div class="topic-dot dot-blue"></div><div><div class="topic-text">Twilio Media Streams</div><div class="topic-sub">Real-time audio over WebSocket from Twilio</div></div></div>
+        <div class="topic"><div class="topic-dot dot-blue"></div><div><div class="topic-text">Outbound calls via REST API</div><div class="topic-sub">POST /Calls, twiml parameter</div></div></div>
+        <div class="topic"><div class="topic-dot dot-blue"></div><div><div class="topic-text">Call status callbacks</div><div class="topic-sub">StatusCallback, call lifecycle events</div></div></div>
+        <div class="topic"><div class="topic-dot dot-blue"></div><div><div class="topic-text">twilio-python / twilio SDK</div><div class="topic-sub">Client library, VoiceResponse builder</div></div></div>
+      </div>
+      <div class="itag-label">📌 Interview topics from this phase</div>
+      <div class="interview-tags">
+        <span class="itag">How does Twilio Media Streams work?</span>
+        <span class="itag">Inbound vs Outbound flow difference?</span>
+        <span class="itag">What is TwiML?</span>
+        <span class="itag">How to handle call failures?</span>
+      </div>
+      <div class="resources">
+        <span class="resource">Twilio Media Streams quickstart</span>
+        <span class="resource">twilio-python GitHub</span>
+        <span class="resource">TwiML Voice reference</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase" onclick="toggle(this)">
+    <div class="phase-header">
+      <span class="phase-num">03</span>
+      <div class="phase-icon c-red">🎙️</div>
+      <div class="phase-info">
+        <div class="phase-title">Speech-to-Text & Text-to-Speech</div>
+        <div class="phase-meta">Google Cloud STT/TTS + Deepgram — streaming transcription</div>
+      </div>
+      <span class="phase-duration d-red">Week 3</span>
+      <span class="phase-chevron">▼</span>
+    </div>
+    <div class="phase-body">
+      <div class="topics-grid">
+        <div class="topic"><div class="topic-dot dot-red"></div><div><div class="topic-text">Google Cloud Speech-to-Text</div><div class="topic-sub">Streaming recognize, interim results</div></div></div>
+        <div class="topic"><div class="topic-dot dot-red"></div><div><div class="topic-text">Deepgram Nova-3 (streaming)</div><div class="topic-sub">Lower latency, phone model, endpointing</div></div></div>
+        <div class="topic"><div class="topic-dot dot-red"></div><div><div class="topic-text">GCP Text-to-Speech</div><div class="topic-sub">Neural2 voices, SSML, audio encoding</div></div></div>
+        <div class="topic"><div class="topic-dot dot-red"></div><div><div class="topic-text">mulaw ↔ PCM audio conversion</div><div class="topic-sub">audioop, numpy for audio processing</div></div></div>
+        <div class="topic"><div class="topic-dot dot-red"></div><div><div class="topic-text">End-of-speech detection (VAD)</div><div class="topic-sub">Silence detection, turn-taking logic</div></div></div>
+        <div class="topic"><div class="topic-dot dot-red"></div><div><div class="topic-text">Interruption / barge-in handling</div><div class="topic-sub">Stop TTS when user speaks mid-response</div></div></div>
+      </div>
+      <div class="itag-label">📌 Interview topics from this phase</div>
+      <div class="interview-tags">
+        <span class="itag">Streaming STT vs batch STT?</span>
+        <span class="itag">How to detect end of user speech?</span>
+        <span class="itag">What is barge-in / interruption?</span>
+        <span class="itag">Latency optimization strategies</span>
+        <span class="itag">mulaw vs PCM vs MP3?</span>
+      </div>
+      <div class="resources">
+        <span class="resource">GCP Speech streaming docs</span>
+        <span class="resource">Deepgram Python SDK</span>
+        <span class="resource">GCP TTS quickstart</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase" onclick="toggle(this)">
+    <div class="phase-header">
+      <span class="phase-num">04</span>
+      <div class="phase-icon c-yellow">🤖</div>
+      <div class="phase-info">
+        <div class="phase-title">LLM Integration & Conversation State</div>
+        <div class="phase-meta">Gemini / OpenAI + prompt engineering for voice agents</div>
+      </div>
+      <span class="phase-duration d-yellow">Week 4–5</span>
+      <span class="phase-chevron">▼</span>
+    </div>
+    <div class="phase-body">
+      <div class="topics-grid">
+        <div class="topic"><div class="topic-dot dot-yellow"></div><div><div class="topic-text">Streaming LLM responses</div><div class="topic-sub">stream=True, sentence-level chunking for TTS</div></div></div>
+        <div class="topic"><div class="topic-dot dot-yellow"></div><div><div class="topic-text">System prompts for voice agents</div><div class="topic-sub">Persona, tone, concise responses</div></div></div>
+        <div class="topic"><div class="topic-dot dot-yellow"></div><div><div class="topic-text">Conversation history management</div><div class="topic-sub">Rolling context window, summarization</div></div></div>
+        <div class="topic"><div class="topic-dot dot-yellow"></div><div><div class="topic-text">Function calling / tool use</div><div class="topic-sub">Booking, lookups, CRM actions mid-call</div></div></div>
+        <div class="topic"><div class="topic-dot dot-yellow"></div><div><div class="topic-text">Latency: partial sentence TTS</div><div class="topic-sub">Start speaking before full LLM response</div></div></div>
+        <div class="topic"><div class="topic-dot dot-yellow"></div><div><div class="topic-text">Call state machine</div><div class="topic-sub">greeting → listening → processing → speaking</div></div></div>
+      </div>
+      <div class="itag-label">📌 Interview topics from this phase</div>
+      <div class="interview-tags">
+        <span class="itag">How do you reduce end-to-end latency?</span>
+        <span class="itag">Prompt design for voice vs chat?</span>
+        <span class="itag">How to handle tool calls in a live call?</span>
+        <span class="itag">How to prevent LLM hallucinations?</span>
+        <span class="itag">Context window management?</span>
+      </div>
+      <div class="resources">
+        <span class="resource">Gemini API streaming</span>
+        <span class="resource">OpenAI function calling guide</span>
+        <span class="resource">Anthropic tool use docs</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase" onclick="toggle(this)">
+    <div class="phase-header">
+      <span class="phase-num">05</span>
+      <div class="phase-icon c-purple">🧩</div>
+      <div class="phase-info">
+        <div class="phase-title">Voice AI Frameworks + GCP Deployment</div>
+        <div class="phase-meta">Pipecat / LiveKit Agents + Cloud Run + Cloud SQL</div>
+      </div>
+      <span class="phase-duration d-purple">Week 5–6</span>
+      <span class="phase-chevron">▼</span>
+    </div>
+    <div class="phase-body">
+      <div class="topics-grid">
+        <div class="topic"><div class="topic-dot dot-purple"></div><div><div class="topic-text">Pipecat framework</div><div class="topic-sub">Pipeline: transport → STT → LLM → TTS</div></div></div>
+        <div class="topic"><div class="topic-dot dot-purple"></div><div><div class="topic-text">LiveKit Agents (alternative)</div><div class="topic-sub">Room-based, WebRTC, Python agent SDK</div></div></div>
+        <div class="topic"><div class="topic-dot dot-purple"></div><div><div class="topic-text">Dockerize FastAPI</div><div class="topic-sub">Dockerfile, multi-stage builds</div></div></div>
+        <div class="topic"><div class="topic-dot dot-purple"></div><div><div class="topic-text">GCP Cloud Run deployment</div><div class="topic-sub">gcloud deploy, min-instances, concurrency</div></div></div>
+        <div class="topic"><div class="topic-dot dot-purple"></div><div><div class="topic-text">Cloud SQL / Firestore for call logs</div><div class="topic-sub">Store transcripts, metadata, outcomes</div></div></div>
+        <div class="topic"><div class="topic-dot dot-purple"></div><div><div class="topic-text">Secrets Manager for API keys</div><div class="topic-sub">Twilio, OpenAI, GCP keys securely</div></div></div>
+      </div>
+      <div class="itag-label">📌 Interview topics from this phase</div>
+      <div class="interview-tags">
+        <span class="itag">Why Cloud Run for voice AI?</span>
+        <span class="itag">WebSocket support in Cloud Run?</span>
+        <span class="itag">How to scale concurrent calls?</span>
+        <span class="itag">Pipecat vs custom pipeline?</span>
+      </div>
+      <div class="resources">
+        <span class="resource">Pipecat GitHub</span>
+        <span class="resource">GCP Cloud Run docs</span>
+        <span class="resource">LiveKit Agents quickstart</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 6 -->
+  <div class="phase" onclick="toggle(this)">
+    <div class="phase-header">
+      <span class="phase-num">06</span>
+      <div class="phase-icon c-orange">📊</div>
+      <div class="phase-info">
+        <div class="phase-title">Next.js Dashboard & TypeScript API</div>
+        <div class="phase-meta">Call monitoring UI, outbound trigger, analytics</div>
+      </div>
+      <span class="phase-duration d-orange">Week 7–8</span>
+      <span class="phase-chevron">▼</span>
+    </div>
+    <div class="phase-body">
+      <div class="topics-grid">
+        <div class="topic"><div class="topic-dot dot-orange"></div><div><div class="topic-text">Next.js App Router + API Routes</div><div class="topic-sub">Server actions, route handlers</div></div></div>
+        <div class="topic"><div class="topic-dot dot-orange"></div><div><div class="topic-text">Trigger outbound calls from UI</div><div class="topic-sub">POST to FastAPI → Twilio REST</div></div></div>
+        <div class="topic"><div class="topic-dot dot-orange"></div><div><div class="topic-text">Live call monitoring</div><div class="topic-sub">SSE or WebSocket for real-time transcripts</div></div></div>
+        <div class="topic"><div class="topic-dot dot-orange"></div><div><div class="topic-text">Call history & transcript viewer</div><div class="topic-sub">Fetch from Cloud SQL / Firestore</div></div></div>
+        <div class="topic"><div class="topic-dot dot-orange"></div><div><div class="topic-text">TypeScript Twilio/FastAPI SDK types</div><div class="topic-sub">Type-safe API layer with Zod</div></div></div>
+        <div class="topic"><div class="topic-dot dot-orange"></div><div><div class="topic-text">Deploy to Cloud Run or Vercel</div><div class="topic-sub">CI/CD with GitHub Actions</div></div></div>
+      </div>
+      <div class="itag-label">📌 Interview topics from this phase</div>
+      <div class="interview-tags">
+        <span class="itag">SSE vs WebSocket for dashboard?</span>
+        <span class="itag">Type-safe API design?</span>
+        <span class="itag">How to handle call state in UI?</span>
+      </div>
+      <div class="resources">
+        <span class="resource">Next.js App Router docs</span>
+        <span class="resource">Zod validation</span>
+        <span class="resource">Vercel deployment guide</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPSTONE PROJECT -->
+  <div class="project-card">
+    <div class="project-title">🏗 AI Customer Support Call Center</div>
+    <p class="project-desc">
+      Build a voice AI agent that handles both inbound support calls and outbound appointment reminders.
+      A caller rings your Twilio number → AI greets them, understands their issue, looks up their account,
+      resolves or escalates. Outbound: trigger calls from the Next.js dashboard to remind customers of bookings.
+    </p>
+
+    <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;">Architecture flow</div>
+    <div class="arch-flow">
+      <div class="arch-node">📱 Phone Call</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">Twilio</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">FastAPI WS</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">Deepgram STT</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">Gemini LLM</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">GCP TTS</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">🔊 Voice</div>
+    </div>
+    <div class="arch-flow" style="margin-top:8px;">
+      <div class="arch-node">Next.js UI</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">Trigger Outbound</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">FastAPI REST</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">Twilio REST</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">☎️ Dial Customer</div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">📥</div>
+        <div class="feature-name">Inbound Handler</div>
+        <div class="feature-desc">Answer calls, greet users, understand intent</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📤</div>
+        <div class="feature-name">Outbound Dialer</div>
+        <div class="feature-desc">Trigger calls from dashboard or schedule</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📝</div>
+        <div class="feature-name">Live Transcripts</div>
+        <div class="feature-desc">Real-time call log in Next.js UI</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔧</div>
+        <div class="feature-name">Tool Use</div>
+        <div class="feature-desc">AI can look up orders, book appointments</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🚀</div>
+        <div class="feature-name">Cloud Run Deploy</div>
+        <div class="feature-desc">Containerized, scalable on GCP</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-name">&lt;800ms Latency</div>
+        <div class="feature-desc">Streaming STT+LLM+TTS pipeline</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERVIEW PREP -->
+  <div style="margin-top:40px;">
+    <div class="section-title">// Top Interview Questions — Be Ready</div>
+    <div class="interview-section">
+      <ul class="q-list">
+        <li><span class="q-num">Q01</span> Walk me through the full architecture of a voice AI call system end-to-end.</li>
+        <li><span class="q-num">Q02</span> How do you minimize latency in a voice pipeline? What are the bottlenecks?</li>
+        <li><span class="q-num">Q03</span> How does Twilio Media Streams work, and how do you connect it to an STT service?</li>
+        <li><span class="q-num">Q04</span> How do you handle interruptions — when the user speaks while the AI is talking?</li>
+        <li><span class="q-num">Q05</span> How do you manage conversation context across a long call?</li>
+        <li><span class="q-num">Q06</span> How would you scale this to handle 500 concurrent calls?</li>
+        <li><span class="q-num">Q07</span> What's the difference between WebSocket and SSE? When would you use each?</li>
+        <li><span class="q-num">Q08</span> How do you make the AI take actions (book appointment, query DB) during a call?</li>
+        <li><span class="q-num">Q09</span> How do you test a voice AI system? What metrics matter?</li>
+        <li><span class="q-num">Q10</span> Why Cloud Run for this workload? Any limitations?</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    GCP · FastAPI · Next.js · Twilio · Deepgram · Gemini · Pipecat<br>
+    <span style="color:var(--accent);margin-top:6px;display:block;">Build it → Break it → Ship it → Own it</span>
+  </footer>
+
+</div>
+
+<script>
+  function toggle(el) {
+    const isActive = el.classList.contains('active');
+    document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+    if (!isActive) el.classList.add('active');
+  }
+</script>
+</body>
+</html>
